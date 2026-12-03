@@ -1,0 +1,35 @@
+name: Run Bot Scheduled
+
+on:
+  schedule:
+    # Contoh di bawah ini akan menjalankan bot setiap hari pada pukul 00:00 UTC
+    - cron: '0 0 * * *'
+  
+  # Opsional: Memungkinkan Anda menjalankan bot secara manual dari tab Actions
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Mengambil kode dari repository Anda
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js (sesuaikan dengan bahasa/runtime bot Anda, misal Python jika pakai Python)
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 3. Install dependencies (jika bot Anda butuh package lain)
+      - name: Install Dependencies
+        run: npm install
+
+      # 4. Jalankan skrip bot Anda
+      - name: Run Bot Script
+        run: node index.js
+        # Jika bot Anda butuh token rahasia (seperti Token Telegram/Discord), masukkan di Secrets lalu panggil seperti ini:
+        # env:
+        #   BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
